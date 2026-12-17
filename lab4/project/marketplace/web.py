@@ -36,7 +36,7 @@ def integer(value, label="标识", default=None):
         result = int(value)
         require(-(2**63) <= result < 2**63, f"{label}超出整数范围", 400)
         return result
-    except (ValueError, TypeError) as exc:
+    except ValueError as exc:
         raise BusinessError(f"{label}必须是整数", 400) from exc
 
 
